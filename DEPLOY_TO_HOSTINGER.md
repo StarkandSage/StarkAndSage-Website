@@ -41,10 +41,16 @@ Add this build environment variable in Hostinger:
 VITE_FORMSPREE_FORM_ID=xeakvejy
 ```
 
+To turn on Google Analytics as well, add your own measurement ID:
+
+```text
+VITE_GA_MEASUREMENT_ID=G-XXXXXXXXXX
+```
+
 The Formspree ID is public because the browser submits directly to Formspree. Don’t add account passwords or private API keys to GitHub.
 
 ## 4. Deploy and check the site
 
-Deploy the selected branch. Then open the domain and check the home page, `/socialsell-ai`, images, navigation, and contact form. The included `public/.htaccess` is copied into `dist/` to support the clean SocialSell AI URL.
+Deploy the selected branch. Then open the domain and check the home page, `/socialsell-ai`, images, navigation, and contact form. The included `public/.htaccess` is copied into `dist/`. It redirects `www.starkandsage.com` to `starkandsage.com` and sets the branded 404 page, so check both after deploying.
 
 If the build says it cannot find source files, confirm that `src/` and `package.json` are at the repository root and that Hostinger’s root directory is `.`.

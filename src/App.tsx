@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import {
-  ArrowDown,
   ArrowRight,
   ArrowUpRight,
   ChevronDown,
@@ -11,7 +10,6 @@ import {
   Menu,
   X,
   Sparkles,
-  BrainCircuit,
   Workflow,
   MessagesSquare,
   ShoppingBag,
@@ -22,6 +20,11 @@ import {
   Camera,
   ShieldCheck,
 } from "lucide-react";
+import Analytics from "./Analytics";
+import ContactForm from "./ContactForm";
+import Hero from "./Hero";
+import NotFoundPage from "./NotFoundPage";
+import PrivacyPage from "./PrivacyPage";
 import SocialSellLanding from "./SocialSellLanding";
 
 const services = [
@@ -95,21 +98,16 @@ const productCapabilities = [
   { number: "04", icon: ShieldCheck, title: "COD & RTO Protection", text: "Support customer verification and order-risk workflows to help teams make more informed decisions before dispatch." },
 ];
 
-const configuredFormId = import.meta.env.VITE_FORMSPREE_FORM_ID?.trim() ?? "";
-const FORMSPREE_FORM_ID = /^(your_form_id|\[.+\])$/i.test(configuredFormId) ? "" : configuredFormId;
 
 function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [demoPrompt, setDemoPrompt] = useState("Hi, do you have this kurti in blue?");
+  const [selectedService, setSelectedService] = useState("");
   const [demoReply, setDemoReply] = useState("Yes! Let me help you find the available blue options.");
-  const [heroFocus, setHeroFocus] = useState("AI that works for people");
-  const [selectedService, setSelectedService] = useState(() => new URLSearchParams(window.location.search).get("service") ?? "");
 
   useEffect(() => {
-    const requestedService = new URLSearchParams(window.location.search).get("service");
-    if (requestedService) setSelectedService(requestedService);
     if (window.location.hash) {
       window.setTimeout(() => document.querySelector(window.location.hash)?.scrollIntoView(), 80);
     }
@@ -194,7 +192,7 @@ function HomePage() {
               {services.map((service) => <a key={service.id} href={`#${service.id}`} onClick={closeMenu}>{service.title}</a>)}
             </div>}
           </div>
-          <a className={`nav-link nav-icon-link nav-product-link ${activeSection === "products" ? "active" : ""}`} aria-current={activeSection === "products" ? "location" : undefined} href="/socialsell-ai" onClick={closeMenu}>
+          <a className={`nav-link nav-icon-link nav-product-link ${activeSection === "products" ? "active" : ""}`} aria-current={activeSection === "products" ? "location" : undefined} href="/socialsell-ai/" onClick={closeMenu}>
             <ShoppingBag className="nav-item-icon" aria-hidden="true" />SocialSell AI
           </a>
           <a className={`nav-cta ${activeSection === "contact" ? "active" : ""}`} aria-current={activeSection === "contact" ? "location" : undefined} href="#contact" onClick={closeMenu}>
@@ -204,68 +202,7 @@ function HomePage() {
       </header>
 
       <main>
-        <section className="hero" id="home">
-          <div className="hero-copy">
-            <div className="eyebrow">
-              <span className="eyebrow-line" /> STARK & SAGE SOLUTIONS
-            </div>
-            <h1>
-              Building Smarter<br />
-              Businesses with <em>AI.</em>
-            </h1>
-            <p className="hero-text">
-              We help businesses simplify operations, improve customer experiences and unlock new growth opportunities through websites, intelligent automation, creative content and practical AI solutions.
-            </p>
-            <p className="hero-supporting">
-              We combine artificial intelligence, intelligent automation and
-              thoughtful product engineering to solve real-world business
-              challenges.
-            </p>
-            <div className="hero-actions">
-              <a href="#solutions" className="button button-dark">
-                Explore Our Solutions <ArrowRight size={16} aria-hidden="true" />
-              </a>
-              <a href="#contact" className="text-link">
-                Let’s Talk <ArrowDown size={14} aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-          <div className="hero-art" aria-label="Explore our areas of focus">
-            <div className="hero-graphic">
-              <div className="art-orbit orbit-one" />
-              <div className="art-orbit orbit-two" />
-              <div className="art-orbit orbit-three" />
-              <svg className="hero-flow" viewBox="0 0 800 380" preserveAspectRatio="none" aria-hidden="true">
-                <path className="flow-path flow-path-one" d="M175 74 C245 88 320 135 400 190" />
-                <path className="flow-path flow-path-two" d="M685 156 C600 150 505 168 400 190" />
-                <path className="flow-path flow-path-three" d="M270 280 C315 250 355 215 400 190" />
-                <circle className="flow-dot" r="5"><animateMotion dur="3s" repeatCount="indefinite" path="M175 74 C245 88 320 135 400 190" /></circle>
-                <circle className="flow-dot flow-dot-two" r="5"><animateMotion dur="3s" repeatCount="indefinite" path="M685 156 C600 150 505 168 400 190" /></circle>
-                <circle className="flow-dot flow-dot-three" r="5"><animateMotion dur="3s" repeatCount="indefinite" path="M270 280 C315 250 355 215 400 190" /></circle>
-              </svg>
-              <span className="flow-hub" aria-hidden="true" />
-              <div className="art-node node-a">
-                <BrainCircuit size={17} aria-hidden="true" />
-              </div>
-              <div className="art-node node-b">
-                <Workflow size={16} aria-hidden="true" />
-              </div>
-              <div className="art-node node-c">
-                <MessagesSquare size={16} aria-hidden="true" />
-              </div>
-              <div className="hero-focuses" aria-label="Choose a focus">
-                {["Smarter workflows", "AI that works for people", "Better conversations"].map((focus) => <button className={heroFocus === focus ? "active" : ""} key={focus} onClick={() => setHeroFocus(focus)} aria-pressed={heroFocus === focus}>{focus}</button>)}
-              </div>
-              <span className="art-caption">
-                TECHNOLOGY WITH PURPOSE <i>✳</i>
-              </span>
-            </div>
-          </div>
-          <a className="scroll-cue" href="#about">
-            <span>SCROLL TO EXPLORE</span>
-            <span className="scroll-line" />
-          </a>
-        </section>
+        <Hero />
 
         <section className="intro section-wrap" id="about">
           <div className="section-label">
@@ -347,7 +284,7 @@ function HomePage() {
               <p>
                 Selling through Instagram and WhatsApp can mean searching for product details, answering repeat questions and manually noting orders. SocialSell AI is designed to bring product catalogues, customer conversations and order workflows into a more organised experience.
               </p>
-              <a className="button button-outline" href="/socialsell-ai">
+              <a className="button button-outline" href="/socialsell-ai/">
                 Explore SocialSell AI <ArrowUpRight size={16} aria-hidden="true" />
               </a>
               <a className="text-link product-demo-cta" href="#contact" onClick={() => setSelectedService("SocialSell AI")}>
@@ -411,7 +348,7 @@ function HomePage() {
               <span>Footwear & lifestyle</span>
               <span>Independent retailers</span>
             </div>
-            <a className="text-link link-dark" href="/socialsell-ai">
+            <a className="text-link link-dark" href="/socialsell-ai/">
               Explore the SocialSell AI page <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           </div>
@@ -545,75 +482,7 @@ function HomePage() {
                 </a>
               </div>
             </div>
-            <div className="form-wrap">
-                <form
-                  className="contact-form"
-                  action={FORMSPREE_FORM_ID ? `https://formspree.io/f/${FORMSPREE_FORM_ID}` : "#contact"}
-                  method="POST"
-                >
-                  <div className="form-heading">
-                    <span>LET’S BUILD SOMETHING INTELLIGENT TOGETHER</span>
-                    <span>✳</span>
-                  </div>
-                  <label>
-                    Full name
-                    <input
-                      name="name"
-                      autoComplete="name"
-                      placeholder="How should we address you?"
-                      required
-                    />
-                  </label>
-                  <label>
-                    Business name
-                    <input name="business_name" autoComplete="organization" placeholder="Your business name" />
-                  </label>
-                  <label>
-                    Email address
-                    <input
-                      type="email"
-                      name="email"
-                      autoComplete="email"
-                      placeholder="you@company.com"
-                      required
-                    />
-                  </label>
-                  <label>
-                    Phone number (optional)
-                    <input type="tel" name="phone" autoComplete="tel" placeholder="+91" />
-                  </label>
-                  <label>
-                    Service required
-                    <select name="interest" value={selectedService} onChange={(event) => setSelectedService(event.target.value)} required>
-                      <option value="" disabled>
-                        Select a service
-                      </option>
-                      <option>Website Development</option>
-                      <option>Content Creation</option>
-                      <option>AI Process Automation</option>
-                      <option>AI Data Cataloguing</option>
-                      <option>SocialSell AI</option>
-                      <option>Other / Not Sure Yet</option>
-                    </select>
-                  </label>
-                  <label>
-                    Briefly describe your business challenge
-                    <textarea
-                      name="message"
-                      rows={3}
-                      placeholder="Tell us what you’re working on…"
-                      required
-                    />
-                  </label>
-                  <button className="button button-sage" type="submit" disabled={!FORMSPREE_FORM_ID}>
-                    Submit Enquiry <ArrowRight size={16} aria-hidden="true" />
-                  </button>
-                  <p className="form-note">
-                    We’ll get back to you as soon as we can.
-                  </p>
-                </form>
-                {!FORMSPREE_FORM_ID && <a className="text-link form-email-link" href="mailto:info@starkandsage.com">Email Stark &amp; Sage <ArrowUpRight size={14} aria-hidden="true" /></a>}
-            </div>
+            <ContactForm service={selectedService} onServiceChange={setSelectedService} />
           </div>
         </section>
       </main>
@@ -630,7 +499,8 @@ function HomePage() {
           <a href="#home">Home</a>
           <a href="#about">About Us</a>
           <a href="#solutions">Solutions</a>
-          <a href="/socialsell-ai">SocialSell AI</a>
+          <a href="/socialsell-ai/">SocialSell AI</a>
+          <a href="/privacy/">Privacy</a>
           <a href="#contact">Contact Us</a>
         </nav>
         <div className="footer-right">
@@ -642,9 +512,27 @@ function HomePage() {
   );
 }
 
-function App() {
-  const pathname = window.location.pathname.replace(/\/+$/, "") || "/";
-  return pathname === "/socialsell-ai" ? <SocialSellLanding /> : <HomePage />;
+function Page({ pathname }: { pathname: string }) {
+  switch (pathname.replace(/\/+$/, "")) {
+    case "":
+    case "/index.html":
+      return <HomePage />;
+    case "/socialsell-ai":
+      return <SocialSellLanding />;
+    case "/privacy":
+      return <PrivacyPage />;
+    default:
+      return <NotFoundPage />;
+  }
+}
+
+function App({ pathname }: { pathname: string }) {
+  return (
+    <>
+      <Page pathname={pathname} />
+      <Analytics />
+    </>
+  );
 }
 
 export default App;
