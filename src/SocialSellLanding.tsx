@@ -7,7 +7,9 @@ import {
   Check,
   ChevronDown,
   CircleHelp,
+  Clock,
   Camera,
+  Menu,
   MessageCircle,
   PackageCheck,
   PackageSearch,
@@ -15,6 +17,7 @@ import {
   ShoppingBag,
   Sparkles,
   Workflow,
+  X,
 } from "lucide-react";
 
 const demoHref = "/?service=SocialSell%20AI#contact";
@@ -26,6 +29,21 @@ const problems = [
   ["04", "Missed Sales Opportunities", "Customers can lose interest while they wait for a reply."],
   ["05", "Manual Order Management", "Order details and customer information are often recorded by hand."],
   ["06", "COD & RTO Challenges", "Returned Cash on Delivery orders can create costs for a business."],
+];
+
+// Keep these two lists up to date as features launch
+const availableNow = [
+  "Interactive example conversation on this page",
+  "One-to-one demo with our team",
+  "Advice on preparing your catalogue and channels",
+];
+
+const comingSoon = [
+  "AI catalogue manager",
+  "AI assistant for product questions",
+  "Instagram and WhatsApp connections, subject to platform approval",
+  "Order workflows and store overview",
+  "COD verification and order-risk checks",
 ];
 
 const steps = [
@@ -61,6 +79,8 @@ const conversation = [
 
 function SocialSellLanding() {
   const [demoStep, setDemoStep] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = () => setMenuOpen(false);
   const activeConversation = conversation[demoStep];
 
   useEffect(() => {
@@ -96,11 +116,26 @@ function SocialSellLanding() {
         <a className="brand" href="/" aria-label="Stark and Sage home">
           <span className="brand-name">STARK <i>&amp;</i> SAGE<small>SOLUTIONS</small></span>
         </a>
-        <nav className="ss-nav" aria-label="SocialSell navigation">
-          <a href="/#about">About Stark &amp; Sage</a>
-          <a href="/#solutions">Solutions</a>
-          <a className="ss-nav-current" href="#ss-main" aria-current="page">SocialSell AI</a>
-          <a className="ss-nav-cta" href={demoHref}>Request a Demo <ArrowUpRight size={14} aria-hidden="true" /></a>
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={menuOpen}
+          aria-controls="ss-navigation"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+        </button>
+        <nav
+          className={menuOpen ? "ss-nav open" : "ss-nav"}
+          id="ss-navigation"
+          aria-label="SocialSell navigation"
+          onKeyDown={(event) => { if (event.key === "Escape") closeMenu(); }}
+        >
+          <a href="/#about" onClick={closeMenu}>About Stark &amp; Sage</a>
+          <a href="/#solutions" onClick={closeMenu}>Solutions</a>
+          <a className="ss-nav-current" href="#ss-main" aria-current="page" onClick={closeMenu}>SocialSell AI</a>
+          <a className="ss-nav-cta" href={demoHref} onClick={closeMenu}>Request a Demo <ArrowUpRight size={14} aria-hidden="true" /></a>
         </nav>
       </header>
 
@@ -155,6 +190,14 @@ function SocialSellLanding() {
           </div>
         </section>
 
+        <section className="ss-status-section" id="availability">
+          <div className="ss-section-heading"><span className="ss-eyebrow">WHERE THINGS STAND</span><h2>What’s Ready, and <em>What’s Next.</em></h2><p>SocialSell AI is in development. Here’s what you can use today and what we’re building.</p></div>
+          <div className="ss-status-grid">
+            <article className="ss-status-now"><h3><Check size={18} aria-hidden="true" /> Available now</h3><ul>{availableNow.map((item) => <li key={item}>{item}</li>)}</ul></article>
+            <article><h3><Clock size={18} aria-hidden="true" /> Coming soon</h3><ul>{comingSoon.map((item) => <li key={item}>{item}</li>)}</ul></article>
+          </div>
+        </section>
+
         <section className="ss-steps-section">
           <div className="ss-section-heading"><span className="ss-eyebrow">GETTING STARTED</span><h2>Getting Started <em>Is Simple.</em></h2><p>Setup needs depend on your business and the integrations currently available.</p></div>
           <div className="ss-steps">{steps.map(([number, title, text]) => <article key={number}><span>{number}</span><h3>{title}</h3><p>{text}</p></article>)}</div>
@@ -184,7 +227,7 @@ function SocialSellLanding() {
         <section className="ss-final-cta"><span className="ss-eyebrow">SOCIALSELL AI BY STARK &amp; SAGE</span><h2>Ready to Make Social Selling <em>Smarter?</em></h2><p>Your customers are already discovering products on social media. Let’s make it easier for them to discover, enquire and buy.</p><div className="ss-actions"><a className="ss-button ss-button-light" href={demoHref}>Request a Demo <ArrowRight size={16} aria-hidden="true" /></a><a className="ss-button ss-button-dark-quiet" href={demoHref}>Talk to Our Team <ArrowUpRight size={15} aria-hidden="true" /></a></div></section>
       </main>
 
-      <footer className="ss-footer"><a className="brand" href="/"><span className="brand-name">STARK <i>&amp;</i> SAGE<small>SOLUTIONS</small></span></a><p>SocialSell AI — a smarter way to organise social selling.</p><nav aria-label="SocialSell footer navigation"><a href="/">Stark &amp; Sage home</a><a href="/#solutions">Solutions</a><a href="#capabilities">Capabilities</a><a href="#faq">FAQs</a><a href={demoHref}>Request a Demo</a></nav><span>© 2026 Stark &amp; Sage Solutions. All rights reserved.</span></footer>
+      <footer className="ss-footer"><a className="brand" href="/"><span className="brand-name">STARK <i>&amp;</i> SAGE<small>SOLUTIONS</small></span></a><p>SocialSell AI — a smarter way to organise social selling.</p><nav aria-label="SocialSell footer navigation"><a href="/">Stark &amp; Sage home</a><a href="/#solutions">Solutions</a><a href="#capabilities">Capabilities</a><a href="#faq">FAQs</a><a href={demoHref}>Request a Demo</a><a href="/privacy/">Privacy</a></nav><span>© 2026 Stark &amp; Sage Solutions. All rights reserved.</span></footer>
     </div>
   );
 }
